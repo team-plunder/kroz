@@ -1,0 +1,16 @@
+# build products
+/kroz
+/kroz-term
+/kroz-headless
+*.o
+
+# save data
+KINGDOM.DAT
+KINGDOM.HS
+
+# generated test output
+/tests/out/
+/tests/tmp/
+
+# generated C tables are committed; raw upstream scratch if any
+*.ppm

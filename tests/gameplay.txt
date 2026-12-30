@@ -1,0 +1,22 @@
+# Startup to level 1 (Novice, slow PC, no instructions, no mixup)
+200 key c
+400 key s
+600 key n
+1000 key n
+1300 key x
+2000 key j
+14000 key enter
+# walk up onto the first gem at (33,10)
+15000 key up
+15500 key up
+16000 key space
+16500 shot tests/out/gameplay_gem.ppm
+# two more steps up: another gem at (33,8)
+17000 key up
+17500 key up
+18000 shot tests/out/gameplay_gems2.ppm
+# save the game
+18500 key s
+19000 key y
+20500 shot tests/out/gameplay_saved.ppm
+21000 end

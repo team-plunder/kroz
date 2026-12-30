@@ -1,0 +1,13 @@
+200 key c
+400 key s
+600 key n
+1000 key n
+1300 key x
+2000 key j
+14000 key enter
+20000 shot tests/out/soak_20.ppm
+45000 shot tests/out/soak_45.ppm
+60000 expect Score
+60000 expect Gems
+60000 shot tests/out/soak_60.ppm
+60000 end

@@ -1,0 +1,16 @@
+# Startup, title, shareware notice, level 1
+200 key c
+400 key s
+600 key n
+1000 key n
+1300 key x
+1600 shot tests/out/title.ppm
+2000 key j
+8000 shot tests/out/shareware.ppm
+14000 key enter
+14150 expect Score
+14150 expect Level
+14160 shot tests/out/level1.ppm
+# Let the main loop run a little; no input
+18000 expect Score
+18000 end

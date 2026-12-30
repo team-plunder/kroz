@@ -1,0 +1,26 @@
+Kingdom of Kroz - C port
+Copyright (C) 2026 Team Plunder
+
+This repository is a C translation of the original 1987 Turbo Pascal source
+of Kingdom of Kroz:
+
+  KINGDOM.PAS, TITLE3.INC, MONSTER3.INC, LEVELS3.INC, PD-STUFF.PAS
+  Copyright (C) 1987, 2009 Apogee Software, Ltd.
+  Original source by Scott Miller (1986-1987).
+  Prepared for public release 2009-03-19 by Joe Siegler, Apogee Software, Ltd.
+
+Those source files are licensed under the GNU General Public License,
+version 2 or (at your option) any later version, as stated in their file
+headers. The C port in src/ is a derivative work and is distributed under the
+same terms: GNU GPL v2.0-or-later. See COPYING for the full licence text.
+
+The original game's name, characters and artwork remain the property of
+Apogee Software, Ltd. This is an unofficial, unaffiliated source port; it is
+not endorsed by or connected to Apogee Software, Ltd.
+
+The IBM VGA 8x16 font in src/font_vga8x16.c and src/vga8x16.f16 derives from
+public-domain IBM PC VGA BIOS font data distributed in the vga-text-mode-fonts
+collection (FONTS/PC-IBM/VGA8.F16).
+
+original/KROZ-README.txt and original/KROZ-TRILOGY-README.txt are unmodified
+release documents included for provenance.

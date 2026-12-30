@@ -1,0 +1,11 @@
+200 key c
+400 key s
+600 key n
+1000 key n
+1300 key x
+2000 key j
+14000 key enter
+15000 key r
+15500 key y
+17000 shot tests/out/restore.ppm
+17200 end
