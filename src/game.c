@@ -610,6 +610,11 @@ static void shareware_catalog_and_halt(int completed)
     wln("");
     wln("Scott Miller");
     ck();
+    /* Present the farewell screen before tearing down the window; the
+     * original left it on the DOS text screen after HALT. */
+    plat_delay_ms(20);
+    plat_present();
+    plat_delay_ms(1000);
     plat_shutdown();
     exit(0);
 }

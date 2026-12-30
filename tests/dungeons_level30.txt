@@ -1,0 +1,14 @@
+# Dungeons synthetic save on Level 30: restore and render bottom level
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+12500 key r
+12800 expect Are you sure you want to RESTORE (Y/N)?
+13100 key y
+15300 expect 4321
+15300 expect Level
+15300 shot tests/out/dungeons_level30.ppm
+15600 end

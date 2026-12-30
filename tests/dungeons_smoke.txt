@@ -1,0 +1,15 @@
+# Dungeons startup: setup, title, shareware notice, Level 1
+200 key c
+400 key s
+600 shot tests/out/dungeons_title.ppm
+700 key n
+1100 key n
+1400 key x
+2500 shot tests/out/dungeons_shareware.ppm
+12000 key space
+12600 expect Score
+12600 expect Level
+12600 expect Gems
+12600 expect Whips
+12600 shot tests/out/dungeons_level1.ppm
+13000 end

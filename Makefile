@@ -1,10 +1,11 @@
-# Kingdom of Kroz - C port (Team Plunder)
+# Kroz trilogy - C port (Team Plunder)
 CC ?= cc
 CFLAGS ?= -O2 -std=c99 -Wall -Wextra
-CORE = src/game.c src/screen.c src/render.c src/levels_kingdom.c
-HEADLESS_SRC = src/main_headless.c src/frontend_headless.c $(CORE)
-TERM_SRC = src/main_term.c src/frontend_term.c $(CORE)
-SDL_SRC = src/main_sdl.c src/frontend_sdl.c $(CORE)
+BASE = src/screen.c src/render.c
+KINGDOM = src/game.c src/levels_kingdom.c $(BASE)
+CAVERNS = -DGAME_DUNGEONS=0 -DGAME_TITLE='"Caverns of Kroz - Team Plunder"'
+DUNGEONS = -DGAME_DUNGEONS=1 -DGAME_TITLE='"Dungeons of Kroz - Team Plunder"'
+OLD_SRC = src/game_old.c
 HDRS = $(wildcard src/*.h)
 
 # pkg-config / sdl2-config when present; override on the make command line:
@@ -13,20 +14,42 @@ SDL2_CFLAGS ?= $(shell pkg-config --cflags sdl2 2>/dev/null || sdl2-config --cfl
 SDL2_LIBS ?= $(shell pkg-config --libs sdl2 2>/dev/null || sdl2-config --libs 2>/dev/null || echo -lSDL2)
 
 .PHONY: all clean test
-all: kroz kroz-term kroz-headless
+all: kroz kroz-term kroz-headless \
+     caverns caverns-term caverns-headless \
+     dungeons dungeons-term dungeons-headless
 
-kroz: $(SDL_SRC) $(HDRS)
-	$(CC) $(CFLAGS) $(SDL2_CFLAGS) -o $@ $(SDL_SRC) $(SDL2_LIBS)
+kroz: src/main_sdl.c src/frontend_sdl.c $(KINGDOM) $(HDRS)
+	$(CC) $(CFLAGS) $(SDL2_CFLAGS) -o $@ src/main_sdl.c src/frontend_sdl.c $(KINGDOM) $(SDL2_LIBS)
 
-kroz-term: $(TERM_SRC) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ $(TERM_SRC)
+kroz-term: src/main_term.c src/frontend_term.c $(KINGDOM) $(HDRS)
+	$(CC) $(CFLAGS) -o $@ src/main_term.c src/frontend_term.c $(KINGDOM)
 
-kroz-headless: $(HEADLESS_SRC) $(HDRS)
-	$(CC) $(CFLAGS) -o $@ $(HEADLESS_SRC)
+kroz-headless: src/main_headless.c src/frontend_headless.c $(KINGDOM) $(HDRS)
+	$(CC) $(CFLAGS) -o $@ src/main_headless.c src/frontend_headless.c $(KINGDOM)
 
-test: kroz-headless
+caverns: src/main_sdl.c src/frontend_sdl.c $(OLD_SRC) src/levels_caverns.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(CAVERNS) $(SDL2_CFLAGS) -o $@ src/main_sdl.c src/frontend_sdl.c $(OLD_SRC) src/levels_caverns.c $(BASE) $(SDL2_LIBS)
+
+caverns-term: src/main_term.c src/frontend_term.c $(OLD_SRC) src/levels_caverns.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(CAVERNS) -o $@ src/main_term.c src/frontend_term.c $(OLD_SRC) src/levels_caverns.c $(BASE)
+
+caverns-headless: src/main_headless.c src/frontend_headless.c $(OLD_SRC) src/levels_caverns.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(CAVERNS) -o $@ src/main_headless.c src/frontend_headless.c $(OLD_SRC) src/levels_caverns.c $(BASE)
+
+dungeons: src/main_sdl.c src/frontend_sdl.c $(OLD_SRC) src/levels_dungeons.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(DUNGEONS) $(SDL2_CFLAGS) -o $@ src/main_sdl.c src/frontend_sdl.c $(OLD_SRC) src/levels_dungeons.c $(BASE) $(SDL2_LIBS)
+
+dungeons-term: src/main_term.c src/frontend_term.c $(OLD_SRC) src/levels_dungeons.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(DUNGEONS) -o $@ src/main_term.c src/frontend_term.c $(OLD_SRC) src/levels_dungeons.c $(BASE)
+
+dungeons-headless: src/main_headless.c src/frontend_headless.c $(OLD_SRC) src/levels_dungeons.c $(BASE) $(HDRS)
+	$(CC) $(CFLAGS) $(DUNGEONS) -o $@ src/main_headless.c src/frontend_headless.c $(OLD_SRC) src/levels_dungeons.c $(BASE)
+
+test: kroz-headless caverns-headless dungeons-headless
 	sh tests/run_tests.sh
 
 clean:
-	rm -f kroz kroz-term kroz-headless
+	rm -f kroz kroz-term kroz-headless \
+	      caverns caverns-term caverns-headless \
+	      dungeons dungeons-term dungeons-headless
 	rm -rf tests/tmp

@@ -1,0 +1,15 @@
+# Dungeons restore from DUNGEONS.DAT in a fresh process (Y/N prompts)
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+13000 key r
+13300 expect Are you sure you want to RESTORE (Y/N)?
+13600 key y
+15300 expect Score
+15300 expect Level
+15300 expect Gems
+15300 shot tests/out/dungeons_restored_fresh.ppm
+15600 end

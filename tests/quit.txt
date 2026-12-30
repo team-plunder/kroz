@@ -1,0 +1,15 @@
+# Kingdom quit -> Are you sure -> farewell catalog screen
+200 key c
+400 key s
+600 key n
+1000 key n
+1300 key x
+2000 key j
+14000 key enter
+16000 key q
+16600 expect Are you sure (Y/N)?
+16800 key y
+17000 expect KINGDOM OF KROZ
+17000 expect An Apogee Software Production
+17000 expect Have a nice day.
+17100 shot tests/out/kingdom_farewell.ppm

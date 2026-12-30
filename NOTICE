@@ -1,10 +1,16 @@
-Kingdom of Kroz - C port
+Kroz trilogy - C port
 Copyright (C) 2026 Team Plunder
 
-This repository is a C translation of the original 1987 Turbo Pascal source
-of Kingdom of Kroz:
+This repository is a C translation of the original Turbo Pascal source of the
+Kroz trilogy by Scott Miller / Apogee Software, Ltd.:
 
-  KINGDOM.PAS, TITLE3.INC, MONSTER3.INC, LEVELS3.INC, PD-STUFF.PAS
+  Kingdom of Kroz (1987)
+    KINGDOM.PAS, TITLE3.INC, MONSTER3.INC, LEVELS3.INC, PD-STUFF.PAS
+  Dungeons of Kroz (1988)
+    DUNGEONS.PAS, TITLE.INC, MONSTERS.INC, LEVELS2.INC, PD-STUFF.PAS
+  Caverns of Kroz (1989)
+    CAVERNS.PAS, TITLE1.INC, MONSTERS.INC, LEVELS.INC
+
   Copyright (C) 1987, 2009 Apogee Software, Ltd.
   Original source by Scott Miller (1986-1987).
   Prepared for public release 2009-03-19 by Joe Siegler, Apogee Software, Ltd.

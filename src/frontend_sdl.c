@@ -9,6 +9,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef GAME_TITLE
+#define GAME_TITLE "Kingdom of Kroz - Team Plunder"
+#endif
+
 #define WIN_W (SCR_COLS * CELL_W * 2)   /* 1280 */
 #define WIN_H (SCR_ROWS * CELL_H * 2)   /* 800 */
 #define FB_W  (SCR_COLS * CELL_W)       /* 640 */
@@ -152,7 +156,7 @@ void plat_init(void)
     }
     atexit(sdl_cleanup);
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
-    g_win = SDL_CreateWindow("Kingdom of Kroz - Team Plunder",
+    g_win = SDL_CreateWindow(GAME_TITLE,
                              SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                              WIN_W, WIN_H, SDL_WINDOW_RESIZABLE);
     if (!g_win) {

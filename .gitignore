@@ -2,11 +2,21 @@
 /kroz
 /kroz-term
 /kroz-headless
+/caverns
+/caverns-term
+/caverns-headless
+/dungeons
+/dungeons-term
+/dungeons-headless
 *.o
 
-# save data
+# save data and high scores
 KINGDOM.DAT
 KINGDOM.HS
+CAVERNS.DAT
+CAVERNS.HS
+DUNGEONS.DAT
+DUNGEONS.HS
 
 # generated test output
 /tests/out/

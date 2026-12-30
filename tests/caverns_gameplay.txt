@@ -1,0 +1,15 @@
+# Caverns gameplay: move, whip, save (no confirmation prompt)
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+13000 key right
+13500 key down
+14000 key w
+14500 shot tests/out/caverns_gameplay.ppm
+15000 key s
+15400 expect Saving...
+16500 shot tests/out/caverns_saved.ppm
+17000 end

@@ -1,0 +1,25 @@
+# Dungeons gameplay: gem pickup, save (Y/N prompt), restore (Y/N prompt)
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+13000 key left
+13400 key left
+13800 key left
+14300 expect Gems give you both points and strength.
+14400 shot tests/out/dungeons_gem_flash.ppm
+14600 key space
+15000 shot tests/out/dungeons_gem.ppm
+15500 key s
+15800 expect Are you sure you want to SAVE (Y/N)?
+16100 key y
+17300 shot tests/out/dungeons_saved.ppm
+17500 key r
+17800 expect Are you sure you want to RESTORE (Y/N)?
+18100 key y
+19800 expect Score
+19800 expect Gems
+19800 shot tests/out/dungeons_restored.ppm
+20200 end

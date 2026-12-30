@@ -1,0 +1,15 @@
+# Caverns synthetic save on Level 40: restore, map load, level 40 message
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+12500 key r
+14600 expect You have found the Temple of Kroz!
+14700 shot tests/out/caverns_level40_flash.ppm
+14900 key space
+15300 expect 1234
+15300 expect Score
+15300 shot tests/out/caverns_level40.ppm
+15600 end

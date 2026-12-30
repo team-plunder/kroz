@@ -1,0 +1,14 @@
+# Caverns quit -> Are you sure -> farewell screen
+200 key c
+400 key s
+700 key n
+1100 key n
+1400 key x
+12000 key space
+13000 key q
+13600 expect Are you sure (Y/N)?
+13800 key y
+14000 expect CAVERNS OF KROZ
+14000 expect An Apogee Software Production
+14000 expect Have a nice day...
+14100 shot tests/out/caverns_farewell.ppm
