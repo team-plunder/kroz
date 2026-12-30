@@ -58,6 +58,8 @@ Dungeons of Kroz are not yet ported.
 
 ## Building
 
+Prebuilt Linux x86_64 binaries are attached to the [v0.1.0 release](https://github.com/team-plunder/kroz/releases/tag/v0.1.0).
+
 Requirements:
 
 - A C99 compiler (`gcc`, `clang`, MSVC) and `make` (or build manually).
